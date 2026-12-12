@@ -50,7 +50,7 @@ _FACILITY_TUPLES: list[tuple] = [
     ("fac-028", "MAHAGENCO Chandrapur Super Thermal", "power_plant", 19.970, 79.350, "Maharashtra"),
     ("fac-029", "Bhabha Atomic Research Centre (BARC) Trombay", "industrial_other", 19.000, 72.920, "Maharashtra"),
     ("fac-030", "UltraTech Cement Awarpur", "cement", 19.900, 79.200, "Maharashtra"),
-    ("fac-031", "Ambuja Cements Bhatapara", "cement", 21.200, 82.100, "Maharashtra"),
+    ("fac-031", "Ambuja Cements Bhatapara", "cement", 21.200, 82.100, "Chhattisgarh"),
     ("fac-032", "Fosfa Chemicals MIDC Taloja", "chemical", 19.035, 73.100, "Maharashtra"),
     ("fac-033", "Rashtriya Chemicals & Fertilizers (RCF) Trombay", "chemical", 19.000, 72.930, "Maharashtra"),
     ("fac-034", "L&T Heavy Engineering Works Hazira & Powai", "industrial_other", 19.117, 72.906, "Maharashtra"),
@@ -191,7 +191,7 @@ _FACILITY_TUPLES: list[tuple] = [
     ("fac-144", "Faridabad Industrial Complex & Thermal", "industrial_other", 28.410, 77.310, "Haryana"),
     ("fac-145", "Gurugram Industrial Park & Thermal", "industrial_other", 28.460, 77.030, "Haryana"),
     ("fac-146", "Yamunanagar Paper & Sugar Cluster (NTPC)", "industrial_other", 30.100, 77.300, "Haryana"),
-    ("fac-147", "Shree Cement & Bulandshahr Ops", "cement", 28.400, 77.800, "Haryana"),
+    ("fac-147", "Shree Cement & Bulandshahr Ops", "cement", 28.400, 77.800, "Uttar Pradesh"),
     ("fac-148", "Jindal Steel & Power Hisar", "metal_works", 29.150, 75.700, "Haryana"),
 
     # ── PUNJAB ──────────────────────────────────────────────────────────────────
@@ -306,7 +306,7 @@ _FACILITY_TUPLES: list[tuple] = [
 
     # ── CHANDIGARH ──────────────────────────────────────────────────────────────
     ("fac-237", "Chandigarh Industrial Estate Phase 1-2", "industrial_other", 30.700, 76.800, "Chandigarh"),
-    ("fac-238", "Mohali / Rajpura Industrial Cluster", "industrial_other", 30.700, 76.700, "Chandigarh"),
+    ("fac-238", "Mohali / Rajpura Industrial Cluster", "industrial_other", 30.700, 76.700, "Punjab"),
 
     # ── ANDAMAN & LAKSHADWEEP (UTs) ─────────────────────────────────────────────
     ("fac-239", "Port Blair & Haddo Industrial Zone", "industrial_other", 11.620, 92.740, "Andaman & Nicobar"),
