@@ -160,7 +160,14 @@ class FIRMSPoller:
         """
         # 1. Try authenticated NASA API first if key configured
         if self.api_key not in ("mock_demo_key", "your_firms_map_key_here", ""):
-            url = f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/{self.api_key}/{self.source}/{self.bbox}/{day_range}"
+            # NASA FIRMS expects bbox as west,south,east,north
+            # (lon_min,lat_min,lon_max,lat_max); this poller stores it as
+            # lat_min,lon_min,lat_max,lon_max, so reorder for the request only.
+            _b = [x.strip() for x in self.bbox.split(",")]
+            _nasa_bbox = (
+                f"{_b[1]},{_b[0]},{_b[3]},{_b[2]}" if len(_b) == 4 else self.bbox
+            )
+            url = f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/{self.api_key}/{self.source}/{_nasa_bbox}/{day_range}"
             async with httpx.AsyncClient(timeout=30.0) as client:
                 try:
                     response = await client.get(url)
