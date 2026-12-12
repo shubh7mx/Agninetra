@@ -110,3 +110,29 @@ desktop.ini
 *.sublime-project
 *.sublime-workspace
 *.code-workspace
+
+# ==============================================================================
+# Runtime State & Generated Caches (rewritten while the app runs)
+# ==============================================================================
+# NOTE: apps/api/data/events_store_cache.json intentionally stays tracked above
+# so a fresh clone starts with a usable seed cache.
+apps/api/data/system_state.json
+apps/api/data/briefs_store_cache.json
+apps/api/data/openrouter_usage_tracker.json
+apps/api/data/*.bak
+apps/api/data/*.bak.*
+
+# ── npm lockfile (repo declares pnpm; npm is only used for local installs) ────
+package-lock.json
+
+# ── Patch / backup scratch files ─────────────────────────────────────────────
+*.orig
+*.rej
+*.bak
+*.bak.*
+
+# ── Deploy artifacts that must NOT be committed ──────────────────────────────
+*.pem
+*.key
+*.crt
+!deploy/*.example
