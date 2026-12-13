@@ -2,6 +2,8 @@
  * AUTO-GENERATED from packages/agents/src/facility_registry.py
  * Exact facility -> state ground truth so the map never guesses a state
  * from a bounding box or a substring match.
+ *
+ * Regenerate with: python scripts/generate_facility_states.py
  */
 
 export const FACILITY_STATE_MAP: Record<string, string> = {
