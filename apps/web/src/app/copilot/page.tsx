@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ConsoleShell } from "@/components/ConsoleShell";
 import { askCopilot } from "@/lib/api";
 
@@ -68,10 +68,19 @@ export default function CopilotPage() {
       a: "Intelligence Copilot online and connected to live NASA FIRMS thermal anomaly feed. Ask questions regarding critical thermal alerts, facility baseline deviations, or regional hazard distributions.",
       mode: "DOCTRINE",
       latency_ms: 10,
-      time: new Date().toLocaleTimeString(),
+      // Left empty until mount: rendering a clock during SSR makes the server and
+      // client HTML disagree on the seconds, throwing React hydration error #418.
+      time: "",
     },
   ]);
   const [loading, setLoading] = useState(false);
+
+  // Fill the seeded message's timestamp only after hydration completes.
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.map((m) => (m.time ? m : { ...m, time: new Date().toLocaleTimeString() }))
+    );
+  }, []);
 
   const handleAsk = async (qText?: string) => {
     const q = (qText || question).trim();
